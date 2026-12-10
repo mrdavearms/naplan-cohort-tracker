@@ -4,7 +4,7 @@ Detail moved word for word from `CLAUDE.md` on 2026-12-11, when that file was cu
 
 > **Lineage / rename:** this is the app formerly called **NAPLAN Throughline**. On 2026-05-26 the repo, local folder, product name and bundle id were all renamed to **NAPLAN Cohort Tracker** (git `b628dc6`) and the version reset to **1.0.0** (`962b849`). GitHub redirects the old `naplan-throughline` / `naplan-throughline-releases` URLs to the new names — same project and history, not a fork. Any `naplan-throughline` string you encounter now lives only in a local `src-tauri/target/` build cache; `cargo clean` clears it (otherwise it surfaces as a confusing `cargo check` failure).
 
-> **Release status:** **v1.0.0 shipped publicly on 2026-05-27** (macOS + Windows installers on the public auto-update feed; builds unsigned, updater manifest signed). The app is live — treat further releases as *updates to a shipped app with users*, not a first launch. Next release = bump the three version fields → tag `vX.Y.Z` → `scripts/mirror-release.sh`.
+> **Release status:** **v1.0.0 shipped publicly on 2026-05-27** (macOS + Windows installers on the public auto-update feed; builds unsigned, updater manifest signed). The app is live — treat further releases as *updates to a shipped app with users*, not a first launch. Next release = bump the three version fields → tag `vX.Y.Z` → `scripts/mirror-release.sh`. (Updated 2026-12-11: the latest release is v1.3.0.)
 
 ## Architecture — keystone decisions (expensive to change later)
 
@@ -68,7 +68,7 @@ Known data gaps to preserve:
 | PDF | Plotly `toImage` + `pdf-lib`/`pdfmake` | assembled in JS; no native dependency |
 | Tests | Vitest | validated against the Python oracle |
 
-Bundle identifier: `com.dandsarmstrong.naplancohorttracker`. Repo: `github.com/mrdavearms/naplan-cohort-tracker` (private), contact `dave.armstrong@education.vic.gov.au`.
+Bundle identifier: `com.dandsarmstrong.naplancohorttracker`. Repo: `github.com/mrdavearms/naplan-cohort-tracker` (public since 2026-05-31), contact `dave.armstrong@education.vic.gov.au`.
 
 ## Commands & local checks: test detail
 
@@ -94,6 +94,7 @@ GitHub Actions minutes are scarce — conserve them:
 - **Routine CI runs on Linux** (cheap). Still, batch commits and push once, not per tweak.
 - **Tagging `vX.Y.Z` triggers the release build (macOS = 10× minute multiplier, Windows
   2×) — the biggest cost.** Tag only when a batch is ready and Dave has confirmed.
+  (Updated 2026-12-11: since the repo went public on 2026-05-31, Actions minutes are free, so tag builds no longer cost anything. Still tag only when a batch is ready and Dave has confirmed.)
 - `scripts/mirror-release.sh` runs locally (gh API) — no Actions minutes.
 
 ## Verification (definition of done)
@@ -116,8 +117,8 @@ This repo uses the **test-first branching policy** (adopted 2026-05-23), matchin
 the other Antigravity apps:
 
 - **`test`** is the working/integration branch. Do feature work here; commit and
-  push to `test`. CI (`.github/workflows/ci.yml`) runs lint + typecheck + tests on
-  every push to `test` and `main`.
+  push to `test`. CI (`.github/workflows/ci.yml`) runs check:release + lint + typecheck + test +
+  build on every push to `test` and `main`.
 - **`main`** is the release branch. **Only merge `test` → `main` after CI is green
   on `test` AND with Dave's explicit confirmation** (never merge to `main`
   unprompted, even when it seems obvious).
@@ -189,6 +190,8 @@ and (b) give exact click-through steps for current macOS and Windows.
 ## Out of scope for v1
 
 Code-signing / notarization (ship unsigned), auto-update server, cloud-AI / pseudonymisation, Mac App Store / Microsoft Store submission, Writing-domain analysis, gender analysis, national-average overlay.
+
+(Updated 2026-12-11: the app does ship auto-updates, through a signed static feed on GitHub Releases in the public `naplan-cohort-tracker-releases` repo. What stays out of scope is a separate update server.)
 
 ## Legacy repo map (read-only — port from these)
 

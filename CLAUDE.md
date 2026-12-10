@@ -147,14 +147,14 @@ Column names differ in casing between the 2025 and 2026 exports (and between the
 
 Before claiming done, all must be green:
 - `npm run lint` · `npm run typecheck` · `npm test` · `npm run build`
-- `npm run check:release` — release preflight: asserts the four version fields agree and warns if the `CHANGELOG` entry is missing (see the version-sync note under *Branch workflow*).
+- `npm run check:release` — release preflight: asserts the four version fields agree and warns if the `CHANGELOG` entry is missing (see the version-sync note under *Branch workflow* in [docs/PROJECT_REFERENCE.md](docs/PROJECT_REFERENCE.md)).
 - Rust shell: `cd src-tauri && cargo check && cargo clippy`. **Needs `dist/` to exist first** — `generate_context!` embeds the frontend, so run `npm run build` beforehand.
 
 **Never claim numbers are right without checking against the oracle or source spreadsheets.**
 
 ## Approvals and releases
 
-- Work on `test` and push there; CI runs lint, typecheck and tests on every push to `test` and `main`. Merge `test` into `main` only when CI is green on `test` and Dave has confirmed.
+- Work on `test` and push there; CI runs the release check, lint, typecheck, tests and build on every push to `test` and `main`. Merge `test` into `main` only when CI is green on `test` and Dave has confirmed.
 - Tag `vX.Y.Z` only when a batch is ready and Dave has confirmed. The tag builds the installers, and `scripts/mirror-release.sh vX.Y.Z` then publishes them to the public auto-update feed. Full steps, the four version fields and `npm run check:release` are under *Branch workflow* in the reference doc.
 - **Before tagging any release, confirm the updater signing key backup is still
   current.** `~/.naplan-cohort-tracker-updater.key` (mirrored as the
