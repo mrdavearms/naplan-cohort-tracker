@@ -18,6 +18,9 @@ coverage/
 *.xls
 # ...except committed synthetic test fixtures (fake data only)
 !core/tests/fixtures/*.xlsx
+# App exports (CSV, PDF) carry student IDs and results — never commit one
+*.csv
+*.pdf
 
 # Logs
 *.log

@@ -124,10 +124,10 @@ Column names differ in casing between the 2025 and 2026 exports (and between the
   built once from the union of staged files.
 - **Updater/diagnostics are Tauri-only** — gate on `isTauri()`; they render nothing in
   the browser. UI tests fabricate state via `src/test/renderWithApp.tsx`.
-- **Verify cohort/analysis views with jsdom tests, not the browser.** Plotly is stubbed in
-  tests, and the dev preview (`preview_start` → `naplan-cohort-tracker-dev`, Vite :5173)
-  can't reach the analysis screens without manually picking files (the import file-picker
-  isn't drivable headlessly). Render a component with a `fixtures.ts` store via `renderWithApp`.
+- **Unit-test views with jsdom; see real charts with the `verify` skill.** Plotly is stubbed
+  in tests, so render a component with a `fixtures.ts` store via `renderWithApp` for logic,
+  and use `.claude/skills/verify/SKILL.md` to load the synthetic fixtures into the dev preview
+  (`preview_start` → `naplan-cohort-tracker-dev`, Vite :5173) and look at the real render.
 - **`loadError` must not discard a loaded store.** A failed RE-load keeps
   `status: "loaded"` and surfaces the message; dropping to `"error"` renders the
   pre-load on-ramp and reads to a principal as "the app lost my data".
@@ -165,6 +165,16 @@ Before claiming done, all must be green:
   not a one-off — re-verify the password-manager entry still exists (not just that it
   once did) before every future `git tag vX.Y.Z`.
 - The download page keeps prominent, always-visible first-run instructions for the unsigned-app warnings on macOS and Windows, because teachers otherwise read the warning as "the app is broken" (the main support issue). The wording lives in `scripts/mirror-release.sh`; keep it above the fold whenever the page is restyled. Detail: *Download-page first-run instructions* in the reference doc.
+
+### Stop and ask Dave before changing
+
+These reach every installed copy, and a later release cannot undo a mistake in them:
+
+- **The updater endpoint or public key** (`plugins.updater` in `src-tauri/tauri.conf.json`). A wrong value means installed copies never find another update, including the one that would fix it.
+- **The bundle identifier** (`com.dandsarmstrong.naplancohorttracker`). It names the app-data folder, so changing it loses every school's saved settings.
+- **The settings format** (`core/src/settings.ts`). Any change needs a `SETTINGS_SCHEMA_VERSION` bump and a `migrate()` step with a test, or an update wipes the saved school identity.
+- **The content security policy** in `tauri.conf.json`, or any new network-capable plugin or capability. The policy is what enforces "no external network calls".
+- **Anything that would commit student data.** The repo is public. `core/tests/fixtures/` holds only synthetic files; never add a real SSSR file or a real export (CSV or PDF) anywhere in the repo.
 
 ## Where the detail lives
 
