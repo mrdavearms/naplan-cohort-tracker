@@ -164,6 +164,12 @@ Before claiming done, all must be green:
   ever auto-update again**, with no recovery path. This is a standing pre-tag check,
   not a one-off — re-verify the password-manager entry still exists (not just that it
   once did) before every future `git tag vX.Y.Z`.
+- **Before tagging any release, Dave tests a real update.** He installs the current
+  public release, then lets it auto-update to the new build, on one Mac and one
+  Windows PC. A release session must stop and ask Dave to confirm he has done this
+  before `git tag vX.Y.Z`. CI and local builds never exercise the updater, so a
+  broken update path would otherwise reach every installed copy with no way to send
+  the fix. Added 2026-12-13 after the updater plugin moved to 2.14 and Tauri to 2.12.
 - The download page keeps prominent, always-visible first-run instructions for the unsigned-app warnings on macOS and Windows, because teachers otherwise read the warning as "the app is broken" (the main support issue). The wording lives in `scripts/mirror-release.sh`; keep it above the fold whenever the page is restyled. Detail: *Download-page first-run instructions* in the reference doc.
 
 ### Stop and ask Dave before changing
